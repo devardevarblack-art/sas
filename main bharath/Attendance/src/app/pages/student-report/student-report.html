@@ -1,0 +1,32 @@
+<div class="container">
+  <h3>Attendance Report</h3>
+
+
+          <app-form-loader class="my-3" [form]="reportForm" [inputs]="reportFormInputConfig" (submit)="fetchData()" submitButtonName="Fetch Report"></app-form-loader>
+
+
+  <table class="table table-bordered table-responsive">
+    <thead>
+      <tr>
+        <th>Teacher Name</th>
+        <th>Date</th>
+        <th>Hour</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    @for(r of report();track r){
+    <tbody>
+      <tr>
+        <td class="fw-bold">{{r.teacher_name}}</td>
+        <td>{{r.attendance_date|date}}</td>
+        <td>{{r.hour_name}}</td>
+        <td class="fw-bold">{{r.status}}</td>
+      </tr>
+    </tbody>
+    }@empty {
+    <tr class="p-3 mb-2 bg-danger bg-gradient text-white">
+      <td colspan="4" class="text-center">No attendance records found.</td>
+    </tr>
+    }
+  </table>
+</div>

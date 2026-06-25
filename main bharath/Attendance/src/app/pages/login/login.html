@@ -1,0 +1,10 @@
+<div class="center-card">
+  <h3>{{isStudent()?'Student':'Teacher'}} Login</h3>
+
+<app-form-loader
+ submitButtonName="Login"
+ [form]="loginForm" 
+ [inputs]="LoginFormInputConfigs" 
+ (submit)="login()">
+</app-form-loader>
+</div>
