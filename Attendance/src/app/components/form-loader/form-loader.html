@@ -1,0 +1,41 @@
+@if(form(); as formGroup){
+<form class="d-flex flex-column align-items-center justify-content-center" [formGroup]="formGroup" (ngSubmit)="submit()">
+    <div class="col-sm-12 col-md-8 col-lg-6 gap-3 mb-3">
+        @for(field of inputs();track field.label){
+        <div class="col-xl-8 col-lg-8 col-md-6 col-sm-12 col-xs-12">
+            <label [for]="field.controlName" class="d-block text-start form-label">{{field.label}}</label>
+            @if(field.type === 'select'){
+            <select class="form-select" [id]="field.controlName" [formControlName]="field.controlName">
+                <option value="" disabled>{{field.placeholder}}</option>
+                @for (dept of field.selectValues; track dept.value) {
+                <option [value]="dept.value">
+                    {{ dept.label }}
+                </option>
+                }
+            </select>
+            }@else{
+            <input class="form-control" [type]="field.type" [placeholder]="field.placeholder" [id]="field.controlName"
+                [formControlName]="field.controlName" [readOnly]="field.isReadOnly">
+            }
+            @if(field.control.invalid && field.control.touched){
+            <div class="text-danger text-start mt-2">
+                {{field.errorMessage}}
+            </div>
+            }
+            @if(field.isReadOnly){
+            <div class="text-info text-start mt-2">
+                You Can't Edit/change this Field.
+            </div>
+            }
+        </div>
+        }
+    </div>
+    @if(RunTimeError()){
+    <div class="text-danger text-start mt-2" [innerText]="RunTimeError()"></div>
+    }
+    <div class="mb-3 ">
+        <button class="btn btn-success mt-2" [disabled]="formGroup.invalid" type="submit"
+            [innerText]="submitButtonName()"></button>
+    </div>
+</form>
+}

@@ -1,0 +1,49 @@
+<div class="container">
+  <h3 class="mb-4">Attendance Summary</h3>
+
+  <app-form-loader
+    class="my-3"
+    [form]="reportForm"
+    [inputs]="reportFormInputConfig"
+    (submit)="fetchData()"
+    submitButtonName="Fetch Report">
+  </app-form-loader>
+
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h6>Total Hours</h6>
+          <h4>{{ report().total_hours }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow bg-success text-white">
+        <div class="card-body">
+          <h6>Total Present</h6>
+          <h4>{{ report().total_present }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow bg-danger text-white">
+        <div class="card-body">
+          <h6>Total Absent</h6>
+          <h4>{{ report().total_absent }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow bg-primary text-white">
+        <div class="card-body">
+          <h6>Attendance %</h6>
+          <h4>{{ report().percentage }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

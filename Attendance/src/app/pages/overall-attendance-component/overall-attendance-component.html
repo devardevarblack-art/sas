@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <div class="card p-2 mb-1 box-shadow">
+  <h3 class="mb-3 text-center text-primary bg-info p-2 rounded">Overall Attendance Report</h3>
+
+  <app-form-loader [form]="filterForm"
+   [inputs]="filterFormconfigs"
+    (onSubmit)="FilterUserData()"
+    submitButtonName="Fetch Filtered Report"
+     ></app-form-loader>
+
+  </div>
+
+  <!-- Attendance Table -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Student</th>
+        <th>Roll No</th>
+        <th>Department</th>
+        <th>Class</th>
+        <th>Total Hours</th>
+        <th>Present</th>
+        <th>Attendance %</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for( s of summaryList(); track s){
+      <tr>
+        <td>{{ s.student_name }}</td>
+        <td>{{ s.student_id }}</td>
+        <td>{{ s.dept_name }}</td>
+        <td>{{ s.class_name }}</td>
+        <td>{{ s.total_hours }}</td>
+        <td>{{ s.present_hours }}</td>
+        <td>
+          <span [ngClass]="{'text-success': s.attendance_percentage >= 75,'text-danger': s.attendance_percentage < 75}">
+            {{ s.attendance_percentage }}%
+          </span>
+        </td>
+      </tr>
+      }
+      @empty {
+      <tr class="p-3 mb-2 bg-danger bg-gradient text-white">
+        <td colspan="7" class="text-center">No data available</td>
+      </tr>
+      }
+
+
+    </tbody>
+  </table>
+</div>
